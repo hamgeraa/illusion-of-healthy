@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Illusion of Healthy — Iron Viz 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Barlow:wght@300;400;500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --P-bg:#F7F5F0; --P-card:#FFFFFF; --P-green:#3A7D44; --P-ltgreen:#E8F5E9;
+  --P-ink:#1A1A1A; --P-muted:#777; --P-border:#E2E2DA;
+  --R-bg:#111008; --R-card:#1B1A10; --R-red:#D94F3D; --R-amber:#E8972A;
+  --R-ink:#EDE8D5; --R-muted:rgba(237,232,213,.45); --R-border:rgba(217,79,61,.18);
+  --res:#2D6A4F;
+  --fd:'Playfair Display',Georgia,serif;
+  --fc:'Barlow Condensed',sans-serif;
+  --fb:'Barlow',sans-serif;
+  --fm:'DM Mono',monospace;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--fb);background:var(--P-bg);color:var(--P-ink);overflow-x:hidden;transition:background .5s,color .5s;cursor:none}
+body.R{background:var(--R-bg);color:var(--R-ink)}
+#cur{position:fixed;width:11px;height:11px;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference;background:#fff;transition:transform .08s}
+
+/* TOPBAR */
+.tb{position:sticky;top:0;z-index:500;background:var(--P-card);border-bottom:1px solid var(--P-border);padding:0 44px;display:flex;align-items:center;justify-content:space-between;height:50px;transition:background .5s,border-color .5s}
+body.R .tb{background:var(--R-card);border-color:var(--R-border)}
+.tb-l{display:flex;align-items:baseline;gap:12px}
+.tb-title{font-family:var(--fc);font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--P-green);transition:color .5s}
+body.R .tb-title{color:var(--R-amber)}
+.tb-sub{font-family:var(--fm);font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--P-muted);transition:color .5s}
+body.R .tb-sub{color:var(--R-muted)}
+.tgl{display:flex;background:#eee;border-radius:100px;padding:3px;gap:2px;transition:background .5s}
+body.R .tgl{background:rgba(255,255,255,.07)}
+.tb-btn{padding:6px 18px;border-radius:100px;font-family:var(--fm);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;border:none;cursor:pointer;background:transparent;color:#999;transition:all .3s}
+.tb-btn.on{background:var(--P-green);color:#fff}
+body.R .tb-btn.on{background:var(--R-red)}
+
+/* HERO */
+.hero{padding:52px 44px 40px;display:grid;grid-template-columns:1fr auto;gap:36px;align-items:end;border-bottom:1px solid var(--P-border);transition:border-color .5s;position:relative;overflow:hidden}
+body.R .hero{border-color:var(--R-border)}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 100% at 85% 50%,rgba(58,125,68,.04),transparent 70%);pointer-events:none;transition:background .5s}
+body.R .hero::after{background:radial-gradient(ellipse 50% 100% at 85% 50%,rgba(217,79,61,.05),transparent 70%)}
+.h-eye{font-family:var(--fm);font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--P-green);margin-bottom:14px;transition:color .5s}
+body.R .h-eye{color:var(--R-amber)}
+.h-h1{font-family:var(--fd);font-size:clamp(48px,6vw,90px);font-weight:900;line-height:.9;letter-spacing:-2px;margin-bottom:20px;animation:fi .8s ease both}
+.h-h1 em{font-style:italic;color:var(--P-green);transition:color .5s}
+body.R .h-h1 em{color:var(--R-red)}
+.h-thesis{font-size:15px;line-height:1.8;color:var(--P-muted);max-width:520px;font-style:italic;border-left:3px solid var(--P-green);padding-left:16px;transition:all .5s}
+body.R .h-thesis{color:var(--R-muted);border-color:var(--R-red)}
+.h-kpis{display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.kpi{padding:14px 18px;border:1px solid var(--P-border);border-radius:10px;background:var(--P-card);min-width:170px;text-align:right;transition:all .5s}
+body.R .kpi{border-color:var(--R-border);background:var(--R-card)}
+.kpi-n{font-family:var(--fc);font-size:40px;font-weight:800;line-height:1;letter-spacing:-1px;color:var(--P-green);transition:color .5s}
+body.R .kpi-n{color:var(--R-amber)}
+.kpi-l{font-family:var(--fm);font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--P-muted);margin-top:3px;transition:color .5s}
+body.R .kpi-l{color:var(--R-muted)}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--P-border);transition:border-color .5s}
+body.R .grid{border-color:var(--R-border)}
+.panel{padding:32px 36px;border-right:1px solid var(--P-border);border-bottom:1px solid var(--P-border);transition:border-color .5s}
+body.R .panel{border-color:var(--R-border)}
+.panel:nth-child(3n){border-right:none}
+.s2{grid-column:span 2}
+.s3{grid-column:span 3;border-right:none}
+.p-lbl{font-family:var(--fm);font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--P-green);opacity:.65;margin-bottom:6px;display:flex;align-items:center;gap:8px;transition:color .5s}
+body.R .p-lbl{color:var(--R-amber)}
+.p-lbl::after{content:'';flex:1;height:1px;background:currentColor;opacity:.2}
+.p-h{font-family:var(--fc);font-size:clamp(18px,2.2vw,28px);font-weight:700;letter-spacing:-.5px;line-height:1.05;margin-bottom:5px}
+.p-sub{font-size:11px;color:var(--P-muted);font-style:italic;margin-bottom:20px;line-height:1.6;transition:color .5s}
+body.R .p-sub{color:var(--R-muted)}
+
+/* PRODUCT CARDS */
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pc{border:1px solid var(--P-border);border-radius:10px;padding:12px 10px;background:var(--P-card);position:relative;transition:all .5s,transform .2s;cursor:default}
+.pc:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.08)}
+body.R .pc{background:var(--R-card);border-color:var(--R-border)}
+body.R .pc:hover{box-shadow:0 8px 28px rgba(217,79,61,.1)}
+.pc-bdg{position:absolute;top:7px;right:7px;font-family:var(--fm);font-size:6.5px;letter-spacing:.8px;text-transform:uppercase;padding:2px 6px;border-radius:100px;background:var(--P-green);color:#fff;transition:background .5s}
+body.R .pc-bdg{background:var(--R-red)}
+.pc-ico{font-size:24px;margin-bottom:6px}
+.pc-name{font-family:var(--fc);font-size:12px;font-weight:700;margin-bottom:2px}
+.pc-brand{font-size:9px;color:var(--P-muted);margin-bottom:8px;transition:color .5s}
+body.R .pc-brand{color:var(--R-muted)}
+.pc-claim{font-size:9px;color:var(--P-green);background:var(--P-ltgreen);padding:3px 7px;border-radius:4px;margin-bottom:8px;transition:all .5s}
+body.R .pc-claim{background:rgba(217,79,61,.08);color:var(--R-red)}
+.bar-lbl{font-family:var(--fm);font-size:7.5px;text-transform:uppercase;color:var(--P-muted);margin-bottom:2px;transition:color .5s}
+body.R .bar-lbl{color:var(--R-muted)}
+.bar-t{height:4px;border-radius:2px;background:var(--P-border);overflow:hidden;margin-bottom:4px;transition:background .5s}
+body.R .bar-t{background:rgba(255,255,255,.06)}
+.bar-f{height:100%;border-radius:2px;transition:width 1.1s cubic-bezier(.34,1.2,.64,1),background .5s}
+.bar-f.sg{background:var(--P-green)}
+body.R .bar-f.sg{background:linear-gradient(90deg,var(--R-red),var(--R-amber))}
+.bar-f.na{background:var(--P-green)}
+body.R .bar-f.na{background:var(--R-amber)}
+
+/* LOLLIPOP */
+#lsvg{width:100%;overflow:visible}
+
+/* WORD CLOUD */
+.wc{line-height:1.7}
+.ww{display:inline-block;margin:2px 4px;font-family:var(--fc);font-weight:700;letter-spacing:-.5px;cursor:default;transition:transform .2s,opacity .2s}
+.ww:hover{transform:scale(1.12)}
+
+/* NUTRITION LABEL */
+.la{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.nl{border:2px solid currentColor;border-radius:3px;padding:12px;font-family:var(--fm);font-size:9px;line-height:1.9;position:relative}
+.nl-title{font-size:16px;font-weight:900;letter-spacing:-1px;display:block;font-family:var(--fc)}
+.nl-div{height:2px;background:currentColor;margin:3px 0}
+.nl-div.tk{height:7px}
+.nl-row{display:flex;justify-content:space-between}
+.nl-row.in{padding-left:10px;font-size:8.5px;opacity:.65}
+.tsp-r{display:flex;gap:3px;align-items:center;margin:5px 0}
+.tsp{font-size:13px;opacity:0;transition:opacity .35s}
+.tsp.on{opacity:1}
+.nl-note{position:absolute;right:-118px;top:36px;width:110px;font-size:8px;font-style:italic;color:var(--R-red);line-height:1.5;display:none}
+body.R .nl-note{display:block}
+.ins-col{display:flex;flex-direction:column;gap:10px}
+.ins{padding:10px 12px;border-radius:8px;border:1px solid var(--P-border);transition:all .5s}
+body.R .ins{border-color:var(--R-border);background:rgba(217,79,61,.04)}
+.ins-v{font-family:var(--fc);font-size:26px;font-weight:800;line-height:1;letter-spacing:-1px;color:var(--P-green);transition:color .5s}
+body.R .ins-v{color:var(--R-amber)}
+.ins-v.d{color:var(--P-green)}
+body.R .ins-v.d{color:var(--R-red)}
+.ins-l{font-family:var(--fm);font-size:8px;letter-spacing:1.5px;text-transform:uppercase;color:var(--P-muted);transition:color .5s}
+body.R .ins-l{color:var(--R-muted)}
+.ins-n{font-size:10px;font-style:italic;color:var(--P-muted);margin-top:2px;transition:color .5s}
+body.R .ins-n{color:var(--R-muted)}
+
+/* P-only / R-only */
+.po{display:block} .ro{display:none}
+body.R .po{display:none} body.R .ro{display:block}
+
+/* TIMELINE */
+.tl{display:flex;flex-direction:column;position:relative}
+.tl::before{content:'';position:absolute;left:18px;top:20px;bottom:20px;width:1px;background:var(--P-border);transition:background .5s}
+body.R .tl::before{background:rgba(232,151,42,.2)}
+.tli{display:grid;grid-template-columns:50px 1fr;gap:10px;padding:8px 0;align-items:start}
+.tl-dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--P-border);background:var(--P-card);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:8px;font-weight:500;position:relative;z-index:1;transition:all .5s}
+body.R .tl-dot{background:var(--R-card);border-color:rgba(232,151,42,.3);color:var(--R-amber)}
+.tl-dot.hi{border-color:var(--P-green);color:var(--P-green)}
+body.R .tl-dot.hi{border-color:var(--R-red);color:var(--R-red)}
+.tl-e{font-family:var(--fc);font-size:13px;font-weight:700;line-height:1.2}
+.tl-n{font-size:10px;color:var(--P-muted);font-style:italic;margin-top:2px;transition:color .5s}
+body.R .tl-n{color:var(--R-muted)}
+.tl-gap{font-family:var(--fc);font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--R-red);padding:5px 8px;background:rgba(217,79,61,.06);border-radius:3px;margin-left:50px;opacity:0;transition:opacity .5s;margin-bottom:4px}
+body.R .tl-gap{opacity:1}
+
+/* RESOLUTION */
+.res-bg{background:var(--P-bg);transition:background .5s}
+body.R .res-bg{background:#0D1A12}
+.rc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.rc{border:1px solid var(--P-border);border-radius:12px;padding:22px 18px;transition:all .5s}
+body.R .rc{border-color:rgba(45,106,79,.3);background:rgba(45,106,79,.04)}
+.rc:hover{transform:translateY(-2px)}
+.rc-n{font-family:var(--fc);font-size:44px;font-weight:800;line-height:1;color:var(--P-green);opacity:.15;margin-bottom:3px;transition:all .5s}
+body.R .rc-n{color:var(--res);opacity:.35}
+.rc-ico{font-size:22px;margin-bottom:8px}
+.rc-t{font-family:var(--fc);font-size:16px;font-weight:700;margin-bottom:5px}
+.rc-b{font-size:11px;line-height:1.7;color:var(--P-muted);transition:color .5s}
+body.R .rc-b{color:rgba(200,230,210,.6)}
+.rc-r{margin-top:10px;padding:7px 10px;background:var(--P-ltgreen);border-radius:5px;font-family:var(--fm);font-size:9px;color:var(--P-green);transition:all .5s}
+body.R .rc-r{background:rgba(45,106,79,.15);color:#6FCF97}
+
+/* FOOTER */
+.ft{padding:20px 44px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--P-border);transition:border-color .5s}
+body.R .ft{border-color:var(--R-border)}
+.ft-src{font-family:var(--fm);font-size:8.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--P-muted);transition:color .5s}
+body.R .ft-src{color:var(--R-muted)}
+.ft-tag{font-family:var(--fc);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--P-green);transition:color .5s}
+body.R .ft-tag{color:var(--R-amber)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+
+<!-- TOPBAR -->
+<header class="tb">
+  <div class="tb-l">
+    <span class="tb-title">The Illusion of Healthy</span>
+    <span class="tb-sub">Iron Viz 2026 · Food &amp; Drink</span>
+  </div>
+  <div class="tgl">
+    <button class="tb-btn on" id="bP" onclick="setMode('P')">&#9728; Perception</button>
+    <button class="tb-btn" id="bR" onclick="setMode('R')">&#9889; Reality</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <p class="h-eye po">The supermarket tells a story. It's not true.</p>
+    <p class="h-eye ro">Strip away the packaging. Here's what's actually inside.</p>
+    <h1 class="h-h1">The Illusion<br>of <em>Healthy</em></h1>
+    <p class="h-thesis po">Millions of shoppers trust words like "natural," "wholesome," and "low fat" every day. The label tells a reassuring story.</p>
+    <p class="h-thesis ro">Foods marketed as healthy often contain as much sugar and additives as the junk food they sit beside. The label was designed to hide it.</p>
+  </div>
+  <div class="h-kpis">
+    <div class="kpi">
+      <div class="kpi-n po">62%</div><div class="kpi-n ro">62%</div>
+      <div class="kpi-l po">of products claim<br>"natural" on label</div>
+      <div class="kpi-l ro">of "natural" products<br>exceed 20g sugar/serving</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-n po">$54B</div><div class="kpi-n ro">73%</div>
+      <div class="kpi-l po">health food market<br>value 2024</div>
+      <div class="kpi-l ro">more sugar than<br>labels imply</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-n po">34yr</div><div class="kpi-n ro">34yr</div>
+      <div class="kpi-l po">FDA "healthy"<br>definition was static</div>
+      <div class="kpi-l ro">of regulatory silence<br>while food changed</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN GRID -->
+<div class="grid">
+
+  <!-- ACT I: PRODUCT CARDS -->
+  <div class="panel s3 rv">
+    <div class="p-lbl">Act I — The Promise</div>
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px">
+      <div>
+        <h2 class="p-h po">Top-Rated "Healthy" Foods of 2025</h2>
+        <h2 class="p-h ro">The Same Products. Unfiltered.</h2>
+        <p class="p-sub po" style="margin-bottom:0">Nutritionist-approved · Organic · Low fat · Natural ingredients</p>
+        <p class="p-sub ro" style="margin-bottom:0">Sugar in teaspoons · % daily sodium · Additive count</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+        <span style="font-family:var(--fm);font-size:8px;letter-spacing:2px;text-transform:uppercase;opacity:.35">Sort</span>
+        <select id="sortSel" style="font-family:var(--fm);font-size:8.5px;letter-spacing:.5px;background:transparent;border:1px solid currentColor;opacity:.4;padding:3px 7px;border-radius:4px;color:inherit;cursor:pointer" onchange="sortCards()">
+          <option value="sugar">Sugar</option>
+          <option value="sodium">Sodium</option>
+          <option value="mislead">Misleadingness</option>
+        </select>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+
+  <!-- ACT III: LOLLIPOP -->
+  <div class="panel s2 rv" style="transition-delay:.08s">
+    <div class="p-lbl">Act III — The Comparison</div>
+    <h2 class="p-h">Granola Has More Sugar<br>Than <span id="lacc" style="color:var(--P-green);transition:color .5s">Lucky Charms</span></h2>
+    <p class="p-sub">Sugar per serving in teaspoons. "Healthy" products in colour. Junk food in grey.</p>
+    <svg id="lsvg" viewBox="0 0 500 195" preserveAspectRatio="xMidYMid meet"></svg>
+    <div style="display:flex;gap:14px;margin-top:10px">
+      <div style="display:flex;align-items:center;gap:5px;font-family:var(--fm);font-size:8px;letter-spacing:1px;text-transform:uppercase;opacity:.45">
+        <div id="legH" style="width:9px;height:9px;border-radius:50%;background:var(--P-green);transition:background .5s"></div>"Healthy" marketed
+      </div>
+      <div style="display:flex;align-items:center;gap:5px;font-family:var(--fm);font-size:8px;letter-spacing:1px;text-transform:uppercase;opacity:.45">
+        <div style="width:9px;height:9px;border-radius:50%;background:#888"></div>Junk food benchmark
+      </div>
+    </div>
+  </div>
+
+  <!-- WORD CLOUD -->
+  <div class="panel rv" style="transition-delay:.16s">
+    <div class="p-lbl">Act IV — The Language</div>
+    <h2 class="p-h">"Natural" Is<br>the Biggest Lie</h2>
+    <p class="p-sub">Size = how often it appears. Colour = average sugar of products using that term.</p>
+    <div class="wc" id="wc"></div>
+    <div style="margin-top:14px;display:flex;gap:7px;align-items:center">
+      <div style="height:5px;width:72px;border-radius:3px;background:linear-gradient(90deg,#3A7D44,#E8972A,#D94F3D)"></div>
+      <span style="font-family:var(--fm);font-size:7.5px;letter-spacing:1px;text-transform:uppercase;opacity:.4">Low → High sugar avg</span>
+    </div>
+  </div>
+
+  <!-- ACT II: NUTRITION LABEL -->
+  <div class="panel s2 rv" style="transition-delay:.04s">
+    <div class="p-lbl">Act II — Inside the Label</div>
+    <h2 class="p-h">29 Grams. That's <span id="tspacc" style="color:var(--P-green);transition:color .5s">7.25 Teaspoons.</span></h2>
+    <p class="p-sub">The number on the label means nothing. Convert it.</p>
+    <div class="la">
+      <div class="nl">
+        <span class="nl-title">Nutrition Facts</span>
+        <div class="nl-div tk"></div>
+        <div class="nl-row" style="font-size:8px;opacity:.55">Serving Size 1 bottle (240ml)</div>
+        <div class="nl-note">&#9888; Most people drink 2–3 of these. Multiply everything by 2.5×</div>
+        <div class="nl-div"></div>
+        <div class="nl-row" style="font-weight:700;font-family:var(--fc);font-size:11px">Calories <span>110</span></div>
+        <div class="nl-div tk"></div>
+        <div class="nl-row" style="font-weight:600">Total Fat <span>0.5g</span></div>
+        <div class="nl-row in">Saturated Fat <span>0g</span></div>
+        <div class="nl-div"></div>
+        <div class="nl-row" style="font-weight:600">Sodium <span>85mg</span></div>
+        <div class="nl-div"></div>
+        <div class="nl-row" style="font-weight:700;color:var(--R-red)">Total Sugar <span>29g &#9888;</span></div>
+        <div style="margin:4px 0 3px;font-size:8px;opacity:.5">In teaspoons (÷4):</div>
+        <div class="tsp-r" id="tspr">
+          <span class="tsp">🥄</span><span class="tsp">🥄</span><span class="tsp">🥄</span>
+          <span class="tsp">🥄</span><span class="tsp">🥄</span><span class="tsp">🥄</span>
+          <span class="tsp">🥄</span>
+          <span style="font-family:var(--fm);font-size:8px;opacity:.45;margin-left:3px">= 7.25 tsp</span>
+        </div>
+        <div class="nl-div"></div>
+        <div class="nl-row" style="font-size:8.5px">Ingredients <span style="opacity:.55">(23 listed)</span></div>
+        <div class="nl-row in" style="color:var(--R-red);opacity:1">"Natural Flavor" — no legal definition</div>
+      </div>
+      <div class="ins-col">
+        <div class="ins"><div class="ins-v d">7.25</div><div class="ins-l">teaspoons per serving</div><div class="ins-n po">≈ women's full daily limit</div><div class="ins-n ro">= same as a Snickers. One "healthy" drink.</div></div>
+        <div class="ins"><div class="ins-v">23</div><div class="ins-l">ingredients listed</div><div class="ins-n po">Complex blend of nutrients</div><div class="ins-n ro">Snickers has 17. Your "clean" juice has more.</div></div>
+        <div class="ins"><div class="ins-v">0</div><div class="ins-l">legal definitions of "natural"</div><div class="ins-n po">FDA endorses natural labelling</div><div class="ins-n ro">Any brand can print "Natural" on anything.</div></div>
+        <div class="ins"><div class="ins-v">85mg</div><div class="ins-l">sodium — per stated serving</div><div class="ins-n po">Within healthy daily range</div><div class="ins-n ro">Multiply by actual consumption.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACT IV: FDA TIMELINE -->
+  <div class="panel rv" style="transition-delay:.12s">
+    <div class="p-lbl">Act IV — The System</div>
+    <h2 class="p-h">34 Years of<br>Regulatory Silence</h2>
+    <p class="p-sub">FDA defined "healthy" in 1990 — didn't update it as the entire food industry transformed around it.</p>
+    <div class="tl">
+      <div class="tli"><div class="tl-dot hi">1990</div><div><div class="tl-e">FDA defines "healthy"</div><div class="tl-n">Based on fat content. Sugar ignored entirely.</div></div></div>
+      <div class="tli"><div class="tl-dot">1994</div><div><div class="tl-e">NLEA labelling rules</div><div class="tl-n">Standardised panels introduced. "Natural" still undefined.</div></div></div>
+      <div class="tli"><div class="tl-dot">2000s</div><div><div class="tl-e">Low-fat boom peaks</div><div class="tl-n">Fat removed → sugar added to compensate for taste.</div></div></div>
+      <div class="tl-gap">← 34 years without update</div>
+      <div class="tli"><div class="tl-dot hi">2015</div><div><div class="tl-e">KIND Bar violates FDA rules</div><div class="tl-n">Penalised for too much <em>fat</em> — from almonds. Sugar not flagged.</div></div></div>
+      <div class="tli"><div class="tl-dot">2024</div><div><div class="tl-e">FDA finally updates definition</div><div class="tl-n">Now includes sugar limits. 34 years late. "Natural" still undefined.</div></div></div>
+    </div>
+  </div>
+
+  <!-- ACT V: RESOLUTION -->
+  <div class="panel s3 res-bg rv" style="transition-delay:.08s">
+    <div class="p-lbl" style="color:var(--res)">Act V — The Escape</div>
+    <h2 class="p-h" style="max-width:460px">Three Things That<br>Actually Tell You the Truth</h2>
+    <p class="p-sub" style="max-width:520px">The marketing is noise. Here's how to read through it in 20 seconds on any product.</p>
+    <div class="rc-g">
+      <div class="rc"><div class="rc-n">1</div><div class="rc-ico">📐</div><div class="rc-t">Serving Size Math</div><div class="rc-b">Every number is per stated serving. Multiply by how much you'll actually eat. A "2.5 serving" bottle you drink at once triples every metric.</div><div class="rc-r">Calories × actual servings = truth</div></div>
+      <div class="rc"><div class="rc-n">2</div><div class="rc-ico">📋</div><div class="rc-t">Ingredient Position</div><div class="rc-b">Ingredients are listed by weight, descending. If sugar appears in the top three, the product is a sugar delivery vehicle wearing a health costume.</div><div class="rc-r">Top 3 ingredients = the real product</div></div>
+      <div class="rc"><div class="rc-n">3</div><div class="rc-ico">📊</div><div class="rc-t">% Daily Value Only</div><div class="rc-b">5% DV = low. 20% DV = high. Ignore everything on the front of the pack — it has no legal standing. Only the % Daily Value column is standardised.</div><div class="rc-r">5% low · 20% high · ignore the rest</div></div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="ft">
+  <span class="ft-src">Sources: USDA FoodData Central · Open Food Facts · FDA.gov · EWG Food Scores · BMJ/JAMA · 2024–2025</span>
+  <span class="ft-tag">The Illusion of Healthy · Iron Viz 2026</span>
+</footer>
+
+<script>
+/* CURSOR */
+const cur = document.getElementById('cur');
+document.addEventListener('mousemove', e => { cur.style.left = e.clientX+'px'; cur.style.top = e.clientY+'px'; });
+
+/* MODE */
+let mode = 'P';
+function setMode(m) {
+  mode = m;
+  document.body.classList.toggle('R', m==='R');
+  document.getElementById('bP').classList.toggle('on', m==='P');
+  document.getElementById('bR').classList.toggle('on', m==='R');
+  const acc = m==='R' ? 'var(--R-red)' : 'var(--P-green)';
+  document.getElementById('lacc').style.color = acc;
+  document.getElementById('tspacc').style.color = acc;
+  document.getElementById('legH').style.background = m==='R' ? 'var(--R-red)' : 'var(--P-green)';
+  const tsps = document.querySelectorAll('.tsp');
+  if (m==='R') tsps.forEach((t,i) => setTimeout(()=>t.classList.add('on'), i*90+100));
+  else tsps.forEach(t => t.classList.remove('on'));
+  drawLolli();
+}
+
+/* PRODUCTS */
+const prods = [
+  {n:"Green Juice",   b:"Suja Organic",     i:"🥤", sugar:27, tsp:6.75, sod:85,  add:23, healthy:true,  claim:"🌿 No Added Sugar", real:"27g = 6.75 tsp 🥄🥄🥄🥄🥄🥄🥄", mis:9.2},
+  {n:"Protein Bar",   b:"KIND Bar",          i:"🍫", sugar:18, tsp:4.5,  sod:140, add:11, healthy:true,  claim:"💪 Low Glycemic",   real:"More sodium than Doritos", mis:8.1},
+  {n:"Low-Fat Yogurt",b:"Chobani",           i:"🍶", sugar:29, tsp:7.25, sod:65,  add:4,  healthy:true,  claim:"🌱 Probiotic Rich",  real:"29g > full-fat version", mis:9.6},
+  {n:"Granola",       b:"Nature Valley",     i:"🌾", sugar:32, tsp:8.0,  sod:120, add:21, healthy:true,  claim:"🌻 Whole Grain",     real:"32g > Lucky Charms ⚠", mis:9.8},
+  {n:"Rice Cakes",    b:"Quaker",            i:"🫓", sugar:0,  tsp:0,    sod:55,  add:7,  healthy:true,  claim:"✨ Only 35 Cal",     real:"Low sugar — fine choice", mis:2.1},
+];
+
+function renderCards(data) {
+  const el = document.getElementById('cards');
+  el.innerHTML = '';
+  data.forEach(p => {
+    const sg = Math.min((p.tsp/12)*100,100);
+    const na = Math.min((p.sod/2300)*100*8,100);
+    const div = document.createElement('div');
+    div.className = 'pc';
+    div.innerHTML = `
+      <div class="pc-bdg po">✓ Healthy</div>
+      <div class="pc-bdg ro">⚠ ${p.tsp} tsp</div>
+      <div class="pc-ico">${p.i}</div>
+      <div class="pc-name">${p.n}</div>
+      <div class="pc-brand">${p.b}</div>
+      <div class="pc-claim po">${p.claim}</div>
+      <div class="pc-claim ro">${p.real}</div>
+      <div class="bar-lbl">Sugar (${p.sugar}g)</div>
+      <div class="bar-t"><div class="bar-f sg" style="width:0" data-w="${sg}%"></div></div>
+      <div class="bar-lbl">Sodium (${p.sod}mg)</div>
+      <div class="bar-t"><div class="bar-f na" style="width:0" data-w="${na}%"></div></div>`;
+    el.appendChild(div);
+    requestAnimationFrame(() => div.querySelectorAll('.bar-f').forEach(b => b.style.width = b.dataset.w));
+  });
+}
+function sortCards() {
+  const by = document.getElementById('sortSel').value;
+  renderCards([...prods].sort((a,b) => by==='sugar'?b.tsp-a.tsp : by==='sodium'?b.sod-a.sod : b.mis-a.mis));
+}
+renderCards(prods);
+
+/* LOLLIPOP */
+const ldata = [
+  {n:"Lucky Charms",   tsp:5.5,  h:false},
+  {n:"Snickers Bar",   tsp:6.25, h:false},
+  {n:"Oreos (3)",      tsp:3.5,  h:false},
+  {n:"Pop-Tart",       tsp:4.75, h:false},
+  {n:"Rice Cakes",     tsp:0.0,  h:true },
+  {n:"Protein Bar",    tsp:4.5,  h:true },
+  {n:"Green Juice",    tsp:6.75, h:true },
+  {n:"Low-Fat Yogurt", tsp:7.25, h:true },
+  {n:"Granola",        tsp:8.0,  h:true },
+].sort((a,b)=>a.tsp-b.tsp);
+
+function drawLolli() {
+  const svg = document.getElementById('lsvg');
+  const R = mode==='R';
+  const hc = R ? '#D94F3D' : '#3A7D44';
+  const tc = R ? 'rgba(237,232,213,.45)' : 'rgba(26,26,26,.4)';
+  const gc = R ? 'rgba(237,232,213,.06)' : 'rgba(26,26,26,.06)';
+  const lc = R ? 'rgba(232,151,42,.3)' : 'rgba(58,125,68,.2)';
+  const W=500, H=195, mL=102, mR=14, mT=14, mB=26;
+  const cW=W-mL-mR, cH=H-mT-mB, mx=10;
+  const xs = v => mL + (v/mx)*cW;
+  const bh = cH/ldata.length;
+  let o = '';
+
+  [2,4,6,8,10].forEach(v => {
+    const x=xs(v);
+    o+=`<line x1="${x}" y1="${mT}" x2="${x}" y2="${mT+cH}" stroke="${gc}" stroke-width="1"/>`;
+    o+=`<text x="${x}" y="${H-5}" text-anchor="middle" font-family="DM Mono,monospace" font-size="8.5" fill="${tc}">${v}</text>`;
+  });
+  const lx=xs(6);
+  o+=`<line x1="${lx}" y1="${mT}" x2="${lx}" y2="${mT+cH}" stroke="${lc}" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  o+=`<text x="${lx+3}" y="${mT+10}" font-family="DM Mono,monospace" font-size="7.5" fill="${lc}">daily limit ♀</text>`;
+
+  ldata.forEach((d,i)=>{
+    const y=mT+i*bh+bh/2, x=xs(d.tsp);
+    const col=d.h?hc:'#666', op=d.h?'1':'.5', sw=d.h?2:1.2;
+    const da=d.h?'none':'3 2', r=d.h?9:7;
+    o+=`<line x1="${mL}" y1="${y}" x2="${x}" y2="${y}" stroke="${col}" stroke-width="${sw}" opacity="${op}" stroke-dasharray="${da}"/>`;
+    o+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" opacity="${op}"/>`;
+    if(d.tsp>0) o+=`<text x="${x}" y="${y+3}" text-anchor="middle" font-family="DM Mono,monospace" font-size="${d.h?7.5:6.5}" fill="white" font-weight="600" opacity="${op}">${d.tsp}</text>`;
+    o+=`<text x="${mL-5}" y="${y+4}" text-anchor="end" font-family="Barlow Condensed,sans-serif" font-size="11.5" font-weight="${d.h?700:400}" fill="${d.h?'currentColor':tc}" opacity="${op}">${d.n}</text>`;
+  });
+
+  const gi = ldata.findIndex(d=>d.n==='Granola');
+  if(gi>=0 && R){
+    const gy=mT+gi*bh+bh/2, gx=xs(8.0);
+    o+=`<text x="${gx+13}" y="${gy-7}" font-family="DM Mono,monospace" font-size="7.5" fill="${hc}">MORE than Lucky Charms ↑</text>`;
+  }
+  svg.innerHTML = o;
+}
+drawLolli();
+
+/* WORD CLOUD */
+const words = [
+  {w:"Natural",   f:46, s:8.1}, {w:"Organic",    f:34, s:6.4},
+  {w:"Wholesome", f:22, s:7.8}, {w:"Low Fat",     f:28, s:9.2},
+  {w:"Clean",     f:18, s:6.1}, {w:"Sugar Free",  f:20, s:7.5},
+  {w:"Real",      f:14, s:5.3}, {w:"Healthy",     f:38, s:7.9},
+  {w:"Guilt-Free",f:16, s:8.4}, {w:"Light",       f:24, s:3.2},
+  {w:"Pure",      f:12, s:5.8}, {w:"Nutritious",  f:8,  s:6.7},
+  {w:"Non-GMO",   f:19, s:3.8}, {w:"Probiotic",   f:13, s:2.8},
+  {w:"Whole Grain",f:29,s:4.2}, {w:"Plant-Based", f:17, s:3.1},
+];
+function sc(s){ return s<4?'#3A7D44':s<7?'#E8972A':'#D94F3D'; }
+const wc = document.getElementById('wc');
+words.forEach(w=>{
+  const sp=document.createElement('span');
+  sp.className='ww'; sp.textContent=w.w;
+  sp.style.fontSize=(11+w.f*.55)+'px';
+  sp.style.color=sc(w.s);
+  sp.style.opacity=(.45+w.f/100).toFixed(2);
+  sp.title=`${w.f} products · avg ${w.s} tsp sugar`;
+  wc.appendChild(sp);
+});
+
+/* REVEAL */
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.06})
+  .observe && document.querySelectorAll('.rv').forEach(r=>
+    new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.06}).observe(r)
+  );
+</script>
+</body>
+</html>
